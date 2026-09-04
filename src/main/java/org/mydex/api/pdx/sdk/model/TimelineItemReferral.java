@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +60,11 @@ public class TimelineItemReferral {
   @SerializedName(SERIALIZED_NAME_FEATURE_BLOCK_ID)
   @javax.annotation.Nullable
   private Integer featureBlockId;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
 
   public static final String SERIALIZED_NAME_INSTANCE = "instance";
   @SerializedName(SERIALIZED_NAME_INSTANCE)
@@ -286,6 +292,25 @@ public class TimelineItemReferral {
 
   public void setFeatureBlockId(@javax.annotation.Nullable Integer featureBlockId) {
     this.featureBlockId = featureBlockId;
+  }
+
+
+  public TimelineItemReferral serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this referral relates to
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
   }
 
 
@@ -839,6 +864,7 @@ public class TimelineItemReferral {
     TimelineItemReferral timelineItemReferral = (TimelineItemReferral) o;
     return Objects.equals(this.featureBlock, timelineItemReferral.featureBlock) &&
         Objects.equals(this.featureBlockId, timelineItemReferral.featureBlockId) &&
+        Objects.equals(this.serviceIdentifier, timelineItemReferral.serviceIdentifier) &&
         Objects.equals(this.instance, timelineItemReferral.instance) &&
         Objects.equals(this.source, timelineItemReferral.source) &&
         Objects.equals(this.createdTimestamp, timelineItemReferral.createdTimestamp) &&
@@ -870,7 +896,7 @@ public class TimelineItemReferral {
 
   @Override
   public int hashCode() {
-    return Objects.hash(featureBlock, featureBlockId, instance, source, createdTimestamp, updatedTimestamp, serviceId, serviceName, serviceDescription, serviceUrl, serviceEmail, contactName, contactTitle, contactNumber, referrerName, status, externalId, startTime, endTime, isProcessed, completeTime, memo, duration, referreeBackground, referreeRequirements, referreeAvailability, type, startTimestamp, additionalProperties);
+    return Objects.hash(featureBlock, featureBlockId, serviceIdentifier, instance, source, createdTimestamp, updatedTimestamp, serviceId, serviceName, serviceDescription, serviceUrl, serviceEmail, contactName, contactTitle, contactNumber, referrerName, status, externalId, startTime, endTime, isProcessed, completeTime, memo, duration, referreeBackground, referreeRequirements, referreeAvailability, type, startTimestamp, additionalProperties);
   }
 
   @Override
@@ -879,6 +905,7 @@ public class TimelineItemReferral {
     sb.append("class TimelineItemReferral {\n");
     sb.append("    featureBlock: ").append(toIndentedString(featureBlock)).append("\n");
     sb.append("    featureBlockId: ").append(toIndentedString(featureBlockId)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
     sb.append("    instance: ").append(toIndentedString(instance)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    createdTimestamp: ").append(toIndentedString(createdTimestamp)).append("\n");
@@ -924,7 +951,7 @@ public class TimelineItemReferral {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("feature_block", "feature_block_id", "instance", "source", "created_timestamp", "updated_timestamp", "service_id", "service_name", "service_description", "service_url", "service_email", "contact_name", "contact_title", "contact_number", "referrer_name", "status", "external_id", "start_time", "end_time", "is_processed", "complete_time", "memo", "duration", "referree_background", "referree_requirements", "referree_availability", "type", "start_timestamp"));
+    openapiFields = new HashSet<String>(Arrays.asList("feature_block", "feature_block_id", "service_identifier", "instance", "source", "created_timestamp", "updated_timestamp", "service_id", "service_name", "service_description", "service_url", "service_email", "contact_name", "contact_title", "contact_number", "referrer_name", "status", "external_id", "start_time", "end_time", "is_processed", "complete_time", "memo", "duration", "referree_background", "referree_requirements", "referree_availability", "type", "start_timestamp"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -945,6 +972,9 @@ public class TimelineItemReferral {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("feature_block") != null && !jsonObj.get("feature_block").isJsonNull()) && !jsonObj.get("feature_block").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `feature_block` to be a primitive type in the JSON string but got `%s`", jsonObj.get("feature_block").toString()));
+      }
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
       }
       if ((jsonObj.get("instance") != null && !jsonObj.get("instance").isJsonNull()) && !jsonObj.get("instance").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `instance` to be a primitive type in the JSON string but got `%s`", jsonObj.get("instance").toString()));

@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +55,11 @@ public class ReferralListResponseReferralsInner {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private Integer id;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
 
   public static final String SERIALIZED_NAME_CREATED_TIMESTAMP = "created_timestamp";
   @SerializedName(SERIALIZED_NAME_CREATED_TIMESTAMP)
@@ -177,6 +183,25 @@ public class ReferralListResponseReferralsInner {
 
   public void setId(@javax.annotation.Nullable Integer id) {
     this.id = id;
+  }
+
+
+  public ReferralListResponseReferralsInner serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this referral relates to
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
   }
 
 
@@ -406,6 +431,7 @@ public class ReferralListResponseReferralsInner {
     }
     ReferralListResponseReferralsInner referralListResponseReferralsInner = (ReferralListResponseReferralsInner) o;
     return Objects.equals(this.id, referralListResponseReferralsInner.id) &&
+        Objects.equals(this.serviceIdentifier, referralListResponseReferralsInner.serviceIdentifier) &&
         Objects.equals(this.createdTimestamp, referralListResponseReferralsInner.createdTimestamp) &&
         Objects.equals(this.serviceId, referralListResponseReferralsInner.serviceId) &&
         Objects.equals(this.serviceName, referralListResponseReferralsInner.serviceName) &&
@@ -420,7 +446,7 @@ public class ReferralListResponseReferralsInner {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdTimestamp, serviceId, serviceName, serviceDescription, serviceContactNumber, serviceEmail, serviceUrl, type, status, additionalProperties);
+    return Objects.hash(id, serviceIdentifier, createdTimestamp, serviceId, serviceName, serviceDescription, serviceContactNumber, serviceEmail, serviceUrl, type, status, additionalProperties);
   }
 
   @Override
@@ -428,6 +454,7 @@ public class ReferralListResponseReferralsInner {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReferralListResponseReferralsInner {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
     sb.append("    createdTimestamp: ").append(toIndentedString(createdTimestamp)).append("\n");
     sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
     sb.append("    serviceName: ").append(toIndentedString(serviceName)).append("\n");
@@ -456,7 +483,7 @@ public class ReferralListResponseReferralsInner {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "created_timestamp", "service_id", "service_name", "service_description", "service_contact_number", "service_email", "service_url", "type", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "service_identifier", "created_timestamp", "service_id", "service_name", "service_description", "service_contact_number", "service_email", "service_url", "type", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -475,6 +502,9 @@ public class ReferralListResponseReferralsInner {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
+      }
       if ((jsonObj.get("service_name") != null && !jsonObj.get("service_name").isJsonNull()) && !jsonObj.get("service_name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_name").toString()));
       }

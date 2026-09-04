@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -84,6 +85,11 @@ public class SecureMessage {
   @SerializedName(SERIALIZED_NAME_MESSAGE_CONTENT)
   @javax.annotation.Nullable
   private String messageContent;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
 
   /**
    * Message status
@@ -280,6 +286,25 @@ public class SecureMessage {
   }
 
 
+  public SecureMessage serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this message relates to, if one was provided
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+  }
+
+
   public SecureMessage status(@javax.annotation.Nullable StatusEnum status) {
     this.status = status;
     return this;
@@ -360,13 +385,14 @@ public class SecureMessage {
         Objects.equals(this.timeSent, secureMessage.timeSent) &&
         Objects.equals(this.timeReceived, secureMessage.timeReceived) &&
         Objects.equals(this.messageContent, secureMessage.messageContent) &&
+        Objects.equals(this.serviceIdentifier, secureMessage.serviceIdentifier) &&
         Objects.equals(this.status, secureMessage.status)&&
         Objects.equals(this.additionalProperties, secureMessage.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, conversationId, messageTo, messageFrom, timeSent, timeReceived, messageContent, status, additionalProperties);
+    return Objects.hash(id, conversationId, messageTo, messageFrom, timeSent, timeReceived, messageContent, serviceIdentifier, status, additionalProperties);
   }
 
   @Override
@@ -380,6 +406,7 @@ public class SecureMessage {
     sb.append("    timeSent: ").append(toIndentedString(timeSent)).append("\n");
     sb.append("    timeReceived: ").append(toIndentedString(timeReceived)).append("\n");
     sb.append("    messageContent: ").append(toIndentedString(messageContent)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -400,7 +427,7 @@ public class SecureMessage {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "conversation_id", "message_to", "message_from", "time_sent", "time_received", "message_content", "status"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "conversation_id", "message_to", "message_from", "time_sent", "time_received", "message_content", "service_identifier", "status"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -439,6 +466,9 @@ public class SecureMessage {
       }
       if ((jsonObj.get("message_content") != null && !jsonObj.get("message_content").isJsonNull()) && !jsonObj.get("message_content").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message_content` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message_content").toString()));
+      }
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

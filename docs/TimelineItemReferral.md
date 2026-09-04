@@ -10,6 +10,7 @@ A single timeline item representing a referral
 |------------ | ------------- | ------------- | -------------|
 |**featureBlock** | **String** | Type of feature block this timeline item belongs to |  [optional] |
 |**featureBlockId** | **Integer** | ID of the feature block record i.e. the referral id |  [optional] |
+|**serviceIdentifier** | **UUID** | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 |**instance** | **String** |  |  [optional] |
 |**source** | **String** | The context within which this record was created i.e. the specific connection |  [optional] |
 |**createdTimestamp** | **Long** |  |  [optional] |

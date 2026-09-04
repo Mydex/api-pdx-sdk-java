@@ -8,6 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**id** | **Integer** |  |  [optional] |
+|**serviceIdentifier** | **UUID** | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 |**createdTimestamp** | **Long** |  |  [optional] |
 |**serviceId** | **Integer** |  |  [optional] |
 |**serviceName** | **String** |  |  [optional] |

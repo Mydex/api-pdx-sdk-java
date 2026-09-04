@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -59,6 +60,16 @@ public class SecureMessageSendRequest {
   @SerializedName(SERIALIZED_NAME_CONVERSATION_ID)
   @javax.annotation.Nonnull
   private String conversationId;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
+
+  public static final String SERIALIZED_NAME_SERVICE_ID = "service_id";
+  @SerializedName(SERIALIZED_NAME_SERVICE_ID)
+  @javax.annotation.Nullable
+  private Integer serviceId;
 
   public static final String SERIALIZED_NAME_MESSAGE_TO = "message_to";
   @SerializedName(SERIALIZED_NAME_MESSAGE_TO)
@@ -103,6 +114,44 @@ public class SecureMessageSendRequest {
 
   public void setConversationId(@javax.annotation.Nonnull String conversationId) {
     this.conversationId = conversationId;
+  }
+
+
+  public SecureMessageSendRequest serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this message relates to. Optional, but when present allows the SP to link the message to a specific service.
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+  }
+
+
+  public SecureMessageSendRequest serviceId(@javax.annotation.Nullable Integer serviceId) {
+    this.serviceId = serviceId;
+    return this;
+  }
+
+  /**
+   * ID of the service this message relates to. Optional.
+   * @return serviceId
+   */
+  @javax.annotation.Nullable
+  public Integer getServiceId() {
+    return serviceId;
+  }
+
+  public void setServiceId(@javax.annotation.Nullable Integer serviceId) {
+    this.serviceId = serviceId;
   }
 
 
@@ -181,13 +230,15 @@ public class SecureMessageSendRequest {
     SecureMessageSendRequest secureMessageSendRequest = (SecureMessageSendRequest) o;
     return Objects.equals(this.messageContent, secureMessageSendRequest.messageContent) &&
         Objects.equals(this.conversationId, secureMessageSendRequest.conversationId) &&
+        Objects.equals(this.serviceIdentifier, secureMessageSendRequest.serviceIdentifier) &&
+        Objects.equals(this.serviceId, secureMessageSendRequest.serviceId) &&
         Objects.equals(this.messageTo, secureMessageSendRequest.messageTo)&&
         Objects.equals(this.additionalProperties, secureMessageSendRequest.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(messageContent, conversationId, messageTo, additionalProperties);
+    return Objects.hash(messageContent, conversationId, serviceIdentifier, serviceId, messageTo, additionalProperties);
   }
 
   @Override
@@ -196,6 +247,8 @@ public class SecureMessageSendRequest {
     sb.append("class SecureMessageSendRequest {\n");
     sb.append("    messageContent: ").append(toIndentedString(messageContent)).append("\n");
     sb.append("    conversationId: ").append(toIndentedString(conversationId)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
+    sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
     sb.append("    messageTo: ").append(toIndentedString(messageTo)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
@@ -216,7 +269,7 @@ public class SecureMessageSendRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("message_content", "conversation_id", "message_to"));
+    openapiFields = new HashSet<String>(Arrays.asList("message_content", "conversation_id", "service_identifier", "service_id", "message_to"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("message_content", "conversation_id", "message_to"));
@@ -247,6 +300,9 @@ public class SecureMessageSendRequest {
       }
       if (!jsonObj.get("conversation_id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `conversation_id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("conversation_id").toString()));
+      }
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
       }
       if (!jsonObj.get("message_to").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `message_to` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message_to").toString()));

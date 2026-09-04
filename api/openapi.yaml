@@ -1614,6 +1614,12 @@ components:
           description: ID of the service being referred to
           example: 1
           type: integer
+        service_identifier:
+          description: A UUIDv4 that uniquely identifies the service this referral
+            relates to
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
         referree_background:
           description: Background information about the referree
           example: Client has a history of...
@@ -1666,6 +1672,7 @@ components:
       description: Fields for creating a self referral
       example:
         service_id: 1
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
         referree_background: Client has a history of...
         referree_requirements: Needs support with...
         referree_availability:
@@ -1711,6 +1718,7 @@ components:
         success: 1
         referrals:
         - id: 1
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           created_timestamp: 1642137822
           service_id: 2
           service_name: My Service Name
@@ -1721,6 +1729,7 @@ components:
           type: Self Referred
           status: Rejected
         - id: 1
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           created_timestamp: 1642137822
           service_id: 2
           service_name: My Service Name
@@ -1746,6 +1755,7 @@ components:
         success: 1
         referral:
           id: 100
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           created_timestamp: 1774361117
           service_id: 2
           type: Self Referred
@@ -1763,6 +1773,7 @@ components:
       example:
         feature_block: referrals
         feature_block_id: 103
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
         instance: "0"
         source: 3939-40102
         created_timestamp: 1774540331
@@ -1798,6 +1809,12 @@ components:
           description: ID of the feature block record i.e. the referral id
           example: 103
           type: integer
+        service_identifier:
+          description: A UUIDv4 that uniquely identifies the service this referral
+            relates to
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
         instance:
           example: "0"
           type: string
@@ -1901,6 +1918,17 @@ components:
             \ record in that context."
           example: referral-123
           type: string
+        service_identifier:
+          description: "A UUIDv4 that uniquely identifies the service this message\
+            \ relates to. Optional, but when present allows the SP to link the message\
+            \ to a specific service."
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
+        service_id:
+          description: ID of the service this message relates to. Optional.
+          example: 1
+          type: integer
       required:
       - conversation_id
       - message_content
@@ -1920,6 +1948,8 @@ components:
       example:
         message_content: "Hello, how can I help?"
         conversation_id: referral-123
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
+        service_id: 1
         message_to: Amanda123
     SecureMessageReceiveRequest:
       allOf:
@@ -1936,6 +1966,8 @@ components:
       example:
         message_content: "Hello, how can I help?"
         conversation_id: referral-123
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
+        service_id: 1
         message_from: Eric789
     SecureMessage:
       description: A single message within a conversation
@@ -1947,6 +1979,7 @@ components:
         time_sent: "1774459015"
         time_received: "1774459017"
         message_content: Hello
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
         status: sent
       properties:
         id:
@@ -1977,6 +2010,12 @@ components:
           description: Content of the message
           example: Hello
           type: string
+        service_identifier:
+          description: "A UUIDv4 that uniquely identifies the service this message\
+            \ relates to, if one was provided"
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
         status:
           description: Message status
           enum:
@@ -1996,6 +2035,7 @@ components:
           time_sent: "1774459015"
           time_received: "1774459017"
           message_content: Hello
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           status: sent
         - id: "361"
           conversation_id: referral-102
@@ -2004,6 +2044,7 @@ components:
           time_sent: "1774459015"
           time_received: "1774459017"
           message_content: Hello
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           status: sent
       properties:
         messages:
@@ -2111,6 +2152,7 @@ components:
         timeline_item:
           feature_block: referrals
           feature_block_id: 103
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
           instance: "0"
           source: 3939-40102
           created_timestamp: 1774540331
@@ -2179,6 +2221,7 @@ components:
     ReferralListResponse_referrals_inner:
       example:
         id: 1
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
         created_timestamp: 1642137822
         service_id: 2
         service_name: My Service Name
@@ -2192,6 +2235,12 @@ components:
         id:
           example: 1
           type: integer
+        service_identifier:
+          description: A UUIDv4 that uniquely identifies the service this referral
+            relates to
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
         created_timestamp:
           example: 1642137822
           format: int64
@@ -2229,6 +2278,7 @@ components:
     ReferralSingleResponse_referral:
       example:
         id: 100
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
         created_timestamp: 1774361117
         service_id: 2
         type: Self Referred
@@ -2238,6 +2288,12 @@ components:
         id:
           example: 100
           type: integer
+        service_identifier:
+          description: A UUIDv4 that uniquely identifies the service this referral
+            relates to
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
         created_timestamp:
           example: 1774361117
           format: int64

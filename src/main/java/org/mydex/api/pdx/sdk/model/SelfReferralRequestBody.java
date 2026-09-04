@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Arrays;
+import java.util.UUID;
 import org.mydex.api.pdx.sdk.model.ReferralCommonRequestBodyFieldsReferreeAvailability;
 
 import com.google.gson.Gson;
@@ -56,6 +57,11 @@ public class SelfReferralRequestBody {
   @SerializedName(SERIALIZED_NAME_SERVICE_ID)
   @javax.annotation.Nonnull
   private Integer serviceId;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
 
   public static final String SERIALIZED_NAME_REFERREE_BACKGROUND = "referree_background";
   @SerializedName(SERIALIZED_NAME_REFERREE_BACKGROUND)
@@ -131,6 +137,25 @@ public class SelfReferralRequestBody {
 
   public void setServiceId(@javax.annotation.Nonnull Integer serviceId) {
     this.serviceId = serviceId;
+  }
+
+
+  public SelfReferralRequestBody serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this referral relates to
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
   }
 
 
@@ -398,6 +423,7 @@ public class SelfReferralRequestBody {
     }
     SelfReferralRequestBody selfReferralRequestBody = (SelfReferralRequestBody) o;
     return Objects.equals(this.serviceId, selfReferralRequestBody.serviceId) &&
+        Objects.equals(this.serviceIdentifier, selfReferralRequestBody.serviceIdentifier) &&
         Objects.equals(this.referreeBackground, selfReferralRequestBody.referreeBackground) &&
         Objects.equals(this.referreeRequirements, selfReferralRequestBody.referreeRequirements) &&
         Objects.equals(this.referreeAvailability, selfReferralRequestBody.referreeAvailability) &&
@@ -414,7 +440,7 @@ public class SelfReferralRequestBody {
 
   @Override
   public int hashCode() {
-    return Objects.hash(serviceId, referreeBackground, referreeRequirements, referreeAvailability, referrerName, serviceName, serviceDescription, serviceUrl, serviceEmail, contactNumber, memo, startTime, additionalProperties);
+    return Objects.hash(serviceId, serviceIdentifier, referreeBackground, referreeRequirements, referreeAvailability, referrerName, serviceName, serviceDescription, serviceUrl, serviceEmail, contactNumber, memo, startTime, additionalProperties);
   }
 
   @Override
@@ -422,6 +448,7 @@ public class SelfReferralRequestBody {
     StringBuilder sb = new StringBuilder();
     sb.append("class SelfReferralRequestBody {\n");
     sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
     sb.append("    referreeBackground: ").append(toIndentedString(referreeBackground)).append("\n");
     sb.append("    referreeRequirements: ").append(toIndentedString(referreeRequirements)).append("\n");
     sb.append("    referreeAvailability: ").append(toIndentedString(referreeAvailability)).append("\n");
@@ -452,7 +479,7 @@ public class SelfReferralRequestBody {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("service_id", "referree_background", "referree_requirements", "referree_availability", "referrer_name", "service_name", "service_description", "service_url", "service_email", "contact_number", "memo", "start_time"));
+    openapiFields = new HashSet<String>(Arrays.asList("service_id", "service_identifier", "referree_background", "referree_requirements", "referree_availability", "referrer_name", "service_name", "service_description", "service_url", "service_email", "contact_number", "memo", "start_time"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("service_id"));
@@ -478,6 +505,9 @@ public class SelfReferralRequestBody {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
+      }
       if ((jsonObj.get("referree_background") != null && !jsonObj.get("referree_background").isJsonNull()) && !jsonObj.get("referree_background").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `referree_background` to be a primitive type in the JSON string but got `%s`", jsonObj.get("referree_background").toString()));
       }

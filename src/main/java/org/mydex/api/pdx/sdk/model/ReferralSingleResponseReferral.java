@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -54,6 +55,11 @@ public class ReferralSingleResponseReferral {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private Integer id;
+
+  public static final String SERIALIZED_NAME_SERVICE_IDENTIFIER = "service_identifier";
+  @SerializedName(SERIALIZED_NAME_SERVICE_IDENTIFIER)
+  @javax.annotation.Nullable
+  private UUID serviceIdentifier;
 
   public static final String SERIALIZED_NAME_CREATED_TIMESTAMP = "created_timestamp";
   @SerializedName(SERIALIZED_NAME_CREATED_TIMESTAMP)
@@ -157,6 +163,25 @@ public class ReferralSingleResponseReferral {
 
   public void setId(@javax.annotation.Nullable Integer id) {
     this.id = id;
+  }
+
+
+  public ReferralSingleResponseReferral serviceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
+    return this;
+  }
+
+  /**
+   * A UUIDv4 that uniquely identifies the service this referral relates to
+   * @return serviceIdentifier
+   */
+  @javax.annotation.Nullable
+  public UUID getServiceIdentifier() {
+    return serviceIdentifier;
+  }
+
+  public void setServiceIdentifier(@javax.annotation.Nullable UUID serviceIdentifier) {
+    this.serviceIdentifier = serviceIdentifier;
   }
 
 
@@ -310,6 +335,7 @@ public class ReferralSingleResponseReferral {
     }
     ReferralSingleResponseReferral referralSingleResponseReferral = (ReferralSingleResponseReferral) o;
     return Objects.equals(this.id, referralSingleResponseReferral.id) &&
+        Objects.equals(this.serviceIdentifier, referralSingleResponseReferral.serviceIdentifier) &&
         Objects.equals(this.createdTimestamp, referralSingleResponseReferral.createdTimestamp) &&
         Objects.equals(this.serviceId, referralSingleResponseReferral.serviceId) &&
         Objects.equals(this.type, referralSingleResponseReferral.type) &&
@@ -320,7 +346,7 @@ public class ReferralSingleResponseReferral {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdTimestamp, serviceId, type, status, memo, additionalProperties);
+    return Objects.hash(id, serviceIdentifier, createdTimestamp, serviceId, type, status, memo, additionalProperties);
   }
 
   @Override
@@ -328,6 +354,7 @@ public class ReferralSingleResponseReferral {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReferralSingleResponseReferral {\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    serviceIdentifier: ").append(toIndentedString(serviceIdentifier)).append("\n");
     sb.append("    createdTimestamp: ").append(toIndentedString(createdTimestamp)).append("\n");
     sb.append("    serviceId: ").append(toIndentedString(serviceId)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
@@ -352,7 +379,7 @@ public class ReferralSingleResponseReferral {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("id", "created_timestamp", "service_id", "type", "status", "memo"));
+    openapiFields = new HashSet<String>(Arrays.asList("id", "service_identifier", "created_timestamp", "service_id", "type", "status", "memo"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -371,6 +398,9 @@ public class ReferralSingleResponseReferral {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("service_identifier") != null && !jsonObj.get("service_identifier").isJsonNull()) && !jsonObj.get("service_identifier").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `service_identifier` to be a primitive type in the JSON string but got `%s`", jsonObj.get("service_identifier").toString()));
+      }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
       }

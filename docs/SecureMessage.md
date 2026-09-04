@@ -15,6 +15,7 @@ A single message within a conversation
 |**timeSent** | **String** | Timestamp when message was sent |  [optional] |
 |**timeReceived** | **String** | Timestamp when message was received |  [optional] |
 |**messageContent** | **String** | Content of the message |  [optional] |
+|**serviceIdentifier** | **UUID** | A UUIDv4 that uniquely identifies the service this message relates to, if one was provided |  [optional] |
 |**status** | [**StatusEnum**](#StatusEnum) | Message status |  [optional] |
 
 

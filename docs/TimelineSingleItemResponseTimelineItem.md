@@ -10,6 +10,7 @@ The timeline item, which can be one of multiple types, returned as an object
 |------------ | ------------- | ------------- | -------------|
 |**featureBlock** | **String** | Type of feature block this timeline item belongs to |  [optional] |
 |**featureBlockId** | **Integer** | ID of the feature block |  [optional] |
+|**serviceIdentifier** | **UUID** | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 |**instance** | **String** |  |  [optional] |
 |**source** | **String** |  |  [optional] |
 |**createdTimestamp** | **String** |  |  [optional] |

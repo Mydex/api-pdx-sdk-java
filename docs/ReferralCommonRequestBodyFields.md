@@ -9,6 +9,7 @@ Common fields shared across all referral types
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**serviceId** | **Integer** | ID of the service being referred to |  [optional] |
+|**serviceIdentifier** | **UUID** | A UUIDv4 that uniquely identifies the service this referral relates to |  [optional] |
 |**referreeBackground** | **String** | Background information about the referree |  [optional] |
 |**referreeRequirements** | **String** | Requirements of the referree |  [optional] |
 |**referreeAvailability** | [**ReferralCommonRequestBodyFieldsReferreeAvailability**](ReferralCommonRequestBodyFieldsReferreeAvailability.md) |  |  [optional] |

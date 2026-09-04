@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Arrays;
+import java.util.UUID;
 import org.mydex.api.pdx.sdk.model.ReferralCommonRequestBodyFieldsReferreeAvailability;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -45,6 +46,14 @@ public class ReferralCommonRequestBodyFieldsTest {
     @Test
     public void serviceIdTest() {
         // TODO: test serviceId
+    }
+
+    /**
+     * Test the property 'serviceIdentifier'
+     */
+    @Test
+    public void serviceIdentifierTest() {
+        // TODO: test serviceIdentifier
     }
 
     /**

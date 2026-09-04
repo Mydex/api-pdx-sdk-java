@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.UUID;
 import org.mydex.api.pdx.sdk.model.TimelineItemCalendarEvent;
 import org.mydex.api.pdx.sdk.model.TimelineItemReferral;
 import org.mydex.api.pdx.sdk.model.TimelineItemSecureMessage;
@@ -55,6 +56,14 @@ public class TimelineSingleItemResponseTimelineItemTest {
     @Test
     public void featureBlockIdTest() {
         // TODO: test featureBlockId
+    }
+
+    /**
+     * Test the property 'serviceIdentifier'
+     */
+    @Test
+    public void serviceIdentifierTest() {
+        // TODO: test serviceIdentifier
     }
 
     /**
