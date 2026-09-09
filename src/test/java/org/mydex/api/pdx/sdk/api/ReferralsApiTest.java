@@ -14,6 +14,8 @@
 package org.mydex.api.pdx.sdk.api;
 
 import org.mydex.api.pdx.sdk.ApiException;
+import org.mydex.api.pdx.sdk.model.AddReferralRequestBody;
+import org.mydex.api.pdx.sdk.model.AddReferralResponse;
 import org.mydex.api.pdx.sdk.model.AuthErrorResponse;
 import org.mydex.api.pdx.sdk.model.CreateResponse;
 import org.mydex.api.pdx.sdk.model.ErrorResponse;
@@ -37,6 +39,23 @@ import java.util.Map;
 public class ReferralsApiTest {
 
     private final ReferralsApi api = new ReferralsApi();
+
+    /**
+     * Initiates a referral to a remote DSSA.
+     *
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void addReferralTest() throws ApiException {
+        String connectionToken = null;
+        String uid = null;
+        String conId = null;
+        AddReferralRequestBody addReferralRequestBody = null;
+        AddReferralResponse response = api.addReferral(connectionToken, uid, conId, addReferralRequestBody);
+        // TODO: test validations
+    }
 
     /**
      * Retrieve rall referrals for a given member.

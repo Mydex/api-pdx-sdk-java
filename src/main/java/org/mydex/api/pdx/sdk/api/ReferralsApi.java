@@ -27,6 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import org.mydex.api.pdx.sdk.model.AddReferralRequestBody;
+import org.mydex.api.pdx.sdk.model.AddReferralResponse;
 import org.mydex.api.pdx.sdk.model.AuthErrorResponse;
 import org.mydex.api.pdx.sdk.model.CreateResponse;
 import org.mydex.api.pdx.sdk.model.ErrorResponse;
@@ -79,6 +81,176 @@ public class ReferralsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for addReferral
+     * @param connectionToken Member&#39;s Connection Key (required)
+     * @param uid The unique ID of a mydex member (required)
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID. (required)
+     * @param addReferralRequestBody  (optional)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Referral created successfully. Response shape varies depending on member connection status. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addReferralCall(@javax.annotation.Nonnull String connectionToken, @javax.annotation.Nonnull String uid, @javax.annotation.Nonnull String conId, @javax.annotation.Nullable AddReferralRequestBody addReferralRequestBody, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = addReferralRequestBody;
+
+        // create path and map variables
+        String localVarPath = "/referrals/add";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (uid != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("uid", uid));
+        }
+
+        if (conId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("con_id", conId));
+        }
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        if (connectionToken != null) {
+            localVarHeaderParams.put("Connection-Token", localVarApiClient.parameterToString(connectionToken));
+        }
+
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call addReferralValidateBeforeCall(@javax.annotation.Nonnull String connectionToken, @javax.annotation.Nonnull String uid, @javax.annotation.Nonnull String conId, @javax.annotation.Nullable AddReferralRequestBody addReferralRequestBody, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'connectionToken' is set
+        if (connectionToken == null) {
+            throw new ApiException("Missing the required parameter 'connectionToken' when calling addReferral(Async)");
+        }
+
+        // verify the required parameter 'uid' is set
+        if (uid == null) {
+            throw new ApiException("Missing the required parameter 'uid' when calling addReferral(Async)");
+        }
+
+        // verify the required parameter 'conId' is set
+        if (conId == null) {
+            throw new ApiException("Missing the required parameter 'conId' when calling addReferral(Async)");
+        }
+
+        return addReferralCall(connectionToken, uid, conId, addReferralRequestBody, _callback);
+
+    }
+
+    /**
+     * Initiates a referral to a remote DSSA.
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     * @param connectionToken Member&#39;s Connection Key (required)
+     * @param uid The unique ID of a mydex member (required)
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID. (required)
+     * @param addReferralRequestBody  (optional)
+     * @return AddReferralResponse
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Referral created successfully. Response shape varies depending on member connection status. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public AddReferralResponse addReferral(@javax.annotation.Nonnull String connectionToken, @javax.annotation.Nonnull String uid, @javax.annotation.Nonnull String conId, @javax.annotation.Nullable AddReferralRequestBody addReferralRequestBody) throws ApiException {
+        ApiResponse<AddReferralResponse> localVarResp = addReferralWithHttpInfo(connectionToken, uid, conId, addReferralRequestBody);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Initiates a referral to a remote DSSA.
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     * @param connectionToken Member&#39;s Connection Key (required)
+     * @param uid The unique ID of a mydex member (required)
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID. (required)
+     * @param addReferralRequestBody  (optional)
+     * @return ApiResponse&lt;AddReferralResponse&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Referral created successfully. Response shape varies depending on member connection status. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<AddReferralResponse> addReferralWithHttpInfo(@javax.annotation.Nonnull String connectionToken, @javax.annotation.Nonnull String uid, @javax.annotation.Nonnull String conId, @javax.annotation.Nullable AddReferralRequestBody addReferralRequestBody) throws ApiException {
+        okhttp3.Call localVarCall = addReferralValidateBeforeCall(connectionToken, uid, conId, addReferralRequestBody, null);
+        Type localVarReturnType = new TypeToken<AddReferralResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Initiates a referral to a remote DSSA. (asynchronously)
+     * Creates a new referral in the member&#39;s PDS targeting a remote service identified by a DSSA UUID. If the member is already connected to the remote DSSA the referral is created with status &#39;complete&#39; and the remote service is notified. If the member is not connected the referral is created with status &#39;pending&#39; and either an FTC URL is returned (member_present&#x3D;true) or a notification is sent to the member (member_present&#x3D;false).
+     * @param connectionToken Member&#39;s Connection Key (required)
+     * @param uid The unique ID of a mydex member (required)
+     * @param conId The connection_id is a shared id between a connection and a member. It is a hyphenated combination of the member UID and the Dedicated Connection NID. (required)
+     * @param addReferralRequestBody  (optional)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Referral created successfully. Response shape varies depending on member connection status. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Bad Request </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call addReferralAsync(@javax.annotation.Nonnull String connectionToken, @javax.annotation.Nonnull String uid, @javax.annotation.Nonnull String conId, @javax.annotation.Nullable AddReferralRequestBody addReferralRequestBody, final ApiCallback<AddReferralResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = addReferralValidateBeforeCall(connectionToken, uid, conId, addReferralRequestBody, _callback);
+        Type localVarReturnType = new TypeToken<AddReferralResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for getAllReferrals
      * @param connectionToken Member&#39;s Connection Key (required)

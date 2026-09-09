@@ -96,6 +96,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapter(OffsetDateTime.class, offsetDateTimeTypeAdapter);
         gsonBuilder.registerTypeAdapter(LocalDate.class, localDateTypeAdapter);
         gsonBuilder.registerTypeAdapter(byte[].class, byteArrayAdapter);
+        gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.AddReferralData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.AddReferralRequestBody.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.AddReferralResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.AuthErrorResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.AuthErrorResponseError.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new org.mydex.api.pdx.sdk.model.CalendarAppointmentCreateRequestBody.CustomTypeAdapterFactory());

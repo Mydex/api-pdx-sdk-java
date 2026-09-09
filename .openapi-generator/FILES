@@ -6,6 +6,9 @@ README.md
 api/openapi.yaml
 build.gradle
 build.sbt
+docs/AddReferralData.md
+docs/AddReferralRequestBody.md
+docs/AddReferralResponse.md
 docs/AuthErrorResponse.md
 docs/AuthErrorResponseError.md
 docs/CalendarApi.md
@@ -82,6 +85,9 @@ src/main/java/org/mydex/api/pdx/sdk/auth/OAuthFlow.java
 src/main/java/org/mydex/api/pdx/sdk/auth/OAuthOkHttpClient.java
 src/main/java/org/mydex/api/pdx/sdk/auth/RetryingOAuth.java
 src/main/java/org/mydex/api/pdx/sdk/model/AbstractOpenApiSchema.java
+src/main/java/org/mydex/api/pdx/sdk/model/AddReferralData.java
+src/main/java/org/mydex/api/pdx/sdk/model/AddReferralRequestBody.java
+src/main/java/org/mydex/api/pdx/sdk/model/AddReferralResponse.java
 src/main/java/org/mydex/api/pdx/sdk/model/AuthErrorResponse.java
 src/main/java/org/mydex/api/pdx/sdk/model/AuthErrorResponseError.java
 src/main/java/org/mydex/api/pdx/sdk/model/CalendarAppointmentCreateRequestBody.java
@@ -123,6 +129,9 @@ src/test/java/org/mydex/api/pdx/sdk/api/CalendarApiTest.java
 src/test/java/org/mydex/api/pdx/sdk/api/ReferralsApiTest.java
 src/test/java/org/mydex/api/pdx/sdk/api/SecureMessagesApiTest.java
 src/test/java/org/mydex/api/pdx/sdk/api/TimelineApiTest.java
+src/test/java/org/mydex/api/pdx/sdk/model/AddReferralDataTest.java
+src/test/java/org/mydex/api/pdx/sdk/model/AddReferralRequestBodyTest.java
+src/test/java/org/mydex/api/pdx/sdk/model/AddReferralResponseTest.java
 src/test/java/org/mydex/api/pdx/sdk/model/AuthErrorResponseErrorTest.java
 src/test/java/org/mydex/api/pdx/sdk/model/AuthErrorResponseTest.java
 src/test/java/org/mydex/api/pdx/sdk/model/CalendarAppointmentCreateRequestBodyTest.java

@@ -128,6 +128,7 @@ Class | Method | HTTP request | Description
 *CalendarApi* | [**postCalendarAppointment**](docs/CalendarApi.md#postCalendarAppointment) | **POST** /calendar/add-appointment | Supports adding a calendar-appointment.
 *CalendarApi* | [**postCalendarEvent**](docs/CalendarApi.md#postCalendarEvent) | **POST** /calendar/add-event | Supports adding a calendar-event.
 *CalendarApi* | [**putCalendarEvent**](docs/CalendarApi.md#putCalendarEvent) | **PUT** /calendar/update-event | Supports updating a calendar-event.
+*ReferralsApi* | [**addReferral**](docs/ReferralsApi.md#addReferral) | **POST** /referrals/add | Initiates a referral to a remote DSSA.
 *ReferralsApi* | [**getAllReferrals**](docs/ReferralsApi.md#getAllReferrals) | **GET** /referrals/read-all | Retrieve rall referrals for a given member.
 *ReferralsApi* | [**getSingleReferral**](docs/ReferralsApi.md#getSingleReferral) | **GET** /referrals/read-single | Retrieve a single referral by id for a given member.
 *ReferralsApi* | [**postSelfReferral**](docs/ReferralsApi.md#postSelfReferral) | **POST** /referrals/self-refer | Supports self-referral.
@@ -141,6 +142,9 @@ Class | Method | HTTP request | Description
 
 ## Documentation for Models
 
+ - [AddReferralData](docs/AddReferralData.md)
+ - [AddReferralRequestBody](docs/AddReferralRequestBody.md)
+ - [AddReferralResponse](docs/AddReferralResponse.md)
  - [AuthErrorResponse](docs/AuthErrorResponse.md)
  - [AuthErrorResponseError](docs/AuthErrorResponseError.md)
  - [CalendarAppointmentCreateRequestBody](docs/CalendarAppointmentCreateRequestBody.md)

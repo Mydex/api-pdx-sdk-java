@@ -689,6 +689,80 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /referrals/add:
+    post:
+      description: Creates a new referral in the member's PDS targeting a remote service
+        identified by a DSSA UUID. If the member is already connected to the remote
+        DSSA the referral is created with status 'complete' and the remote service
+        is notified. If the member is not connected the referral is created with status
+        'pending' and either an FTC URL is returned (member_present=true) or a notification
+        is sent to the member (member_present=false).
+      operationId: addReferral
+      parameters:
+      - description: Member's Connection Key
+        explode: false
+        in: header
+        name: Connection-Token
+        required: true
+        schema:
+          example: abc123xyz456
+          type: string
+        style: simple
+      - description: The unique ID of a mydex member
+        explode: true
+        in: query
+        name: uid
+        required: true
+        schema:
+          example: "1234"
+          type: string
+        style: form
+      - description: The connection_id is a shared id between a connection and a member.
+          It is a hyphenated combination of the member UID and the Dedicated Connection
+          NID.
+        explode: true
+        in: query
+        name: con_id
+        required: true
+        schema:
+          example: 1234-67890
+          type: string
+        style: form
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddReferralRequestBody"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddReferralResponse"
+          description: Referral created successfully. Response shape varies depending
+            on member connection status.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthErrorResponse"
+          description: Unauthorized
+      security:
+      - oauth2:
+        - post:/referrals/add
+        - mydex:pdx
+      summary: Initiates a referral to a remote DSSA.
+      tags:
+      - Referrals
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /secure-messages/send:
     post:
       description: Creates a new sent message in the member's PDS.
@@ -1712,6 +1786,76 @@ components:
       - id
       - status
       type: object
+    AddReferralData:
+      allOf:
+      - $ref: "#/components/schemas/ReferralCommonRequestBodyFields"
+      description: Referral data object containing the service identifier and common
+        referral fields
+      example:
+        service_id: 1
+        service_identifier: 550e8400-e29b-41d4-a716-446655440000
+        referree_background: Client has a history of...
+        referree_requirements: Needs support with...
+        referree_availability:
+          AM: []
+          PM: []
+        referrer_name: John Doe
+        service_name: Community Support
+        service_description: Provides support for...
+        service_url: https://example.com
+        service_email: service@example.com
+        contact_number: "+441234567890"
+        memo: Additional notes
+        start_time: 1754289000
+      required:
+      - service_identifier
+    AddReferralRequestBody:
+      description: Fields for initiating a referral to a remote DSSA via /referrals/add
+      example:
+        remote_dssa_uuid: 550e8400-e29b-41d4-a716-446655440000
+        member_present: true
+        return_to: https://subscriber.example.com/referrals/complete
+        referral_data:
+          service_id: 1
+          service_identifier: 550e8400-e29b-41d4-a716-446655440000
+          referree_background: Client has a history of...
+          referree_requirements: Needs support with...
+          referree_availability:
+            AM: []
+            PM: []
+          referrer_name: John Doe
+          service_name: Community Support
+          service_description: Provides support for...
+          service_url: https://example.com
+          service_email: service@example.com
+          contact_number: "+441234567890"
+          memo: Additional notes
+          start_time: 1754289000
+      properties:
+        remote_dssa_uuid:
+          description: UUIDv4 of the remote DSSA the referral is being made to
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
+        member_present:
+          description: "Whether the member is present to complete the FTC flow. If\
+            \ true, an FTC URL is returned for immediate redirect. If false, a notification\
+            \ is sent to the member."
+          example: true
+          type: boolean
+        return_to:
+          description: URL the member is redirected to after completing the FTC flow
+          example: https://subscriber.example.com/referrals/complete
+          format: uri
+          type: string
+        referral_data:
+          $ref: "#/components/schemas/AddReferralData"
+      required:
+      - member_present
+      - referral_data
+      - remote_dssa_uuid
+      - return_to
+      type: object
     ReferralListResponse:
       description: Response containing a list of referrals
       example:
@@ -1905,6 +2049,53 @@ components:
         start_timestamp:
           example: "26th March 2026, 3:52 pm"
           type: string
+      type: object
+    AddReferralResponse:
+      description: "Response from creating a referral via /referrals/add. The shape\
+        \ varies depending on member connection status: 'complete' when the member\
+        \ is already connected to the remote DSSA, 'pending' with url/qr when the\
+        \ member is present but not connected, and 'pending' with message when the\
+        \ member is not present and has been notified."
+      example:
+        success: 1
+        status: complete
+        message: Member has been notified to complete DSSA
+        url: https://idp.mydexid.org/ftc/abc123
+        qr: "data:image/png;base64,iVBORw0KGgo..."
+        referral_id: 123
+      properties:
+        success:
+          description: Indicates success
+          example: 1
+          type: integer
+        status:
+          description: '''complete'' when the member is already connected to the remote
+            DSSA; ''pending'' when the member needs to complete the FTC flow'
+          enum:
+          - complete
+          - pending
+          example: complete
+          type: string
+        message:
+          description: Present only when status is 'pending'. Describes the pending
+            action taken.
+          example: Member has been notified to complete DSSA
+          type: string
+        url:
+          description: FTC URL the member should be redirected to. Present only when
+            status is 'pending' and member_present is true.
+          example: https://idp.mydexid.org/ftc/abc123
+          format: uri
+          type: string
+        qr:
+          description: QR code data URI for the FTC URL. Present only when status
+            is 'pending' and member_present is true.
+          example: "data:image/png;base64,iVBORw0KGgo..."
+          type: string
+        referral_id:
+          description: ID of the newly created referral
+          example: 123
+          type: integer
       type: object
     SecureMessageCommonFields:
       properties:
